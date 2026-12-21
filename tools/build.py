@@ -18,7 +18,8 @@ T = {
                  ("Logic service", ["Process rules", "and recipes"]), ("Operator", ["Live screen", "Reports, reject signal"])],
         "base": ["Docker Compose", "Regression tests in the build", "Offline install", "One-command rollback"],
         "bottles": ["OK", "NO CAP", "LIFTED CAP", "WRONG COLOR", "LOW FILL"],
-        "monitor": ["Containers", "New error found", "Email sent"], "alt": ["Results", "Projects at ILGE AI", "Architecture"],
+        "monitor": ["Containers", "New error found", "Email sent"], "pipe": [("Source", "uridecodebin", "RTSP, video files"), ("Decode", "nvv4l2decoder", "GPU, NVDEC"), ("Batch", "nvstreammux", "Many cameras"), ("Infer", "nvinfer", "TensorRT FP16"), ("Track", "nvtracker", "Object IDs"), ("Output", "nvdsosd", "Overlay, RTSP")],
+        "track": ["YOU DRAW", "TRACKED", "PLEASE CHECK"], "alt": ["Results", "Projects at ILGE AI", "Architecture"],
     },
     "tr": {
         "impact": [("15 → 1,38 dk", "cam test süresi (ECE R-43)"), ("%97,9", "kapak ve dolum hatası doğruluğu"),
@@ -31,7 +32,8 @@ T = {
                  ("Logic servisi", ["Süreç kuralları", "ve reçeteler"]), ("Operatör", ["Canlı ekran", "Rapor, red sinyali"])],
         "base": ["Docker Compose", "Build içinde regresyon testi", "İnternetsiz kurulum", "Tek komutla geri alma"],
         "bottles": ["OK", "KAPAK YOK", "KALKIK KAPAK", "YANLIŞ RENK", "EKSİK DOLUM"],
-        "monitor": ["Konteynerler", "Yeni hata bulundu", "E-posta gitti"], "alt": ["Sonuçlar", "İLGE AI projeleri", "Mimari"],
+        "monitor": ["Konteynerler", "Yeni hata bulundu", "E-posta gitti"], "pipe": [("Kaynak", "uridecodebin", "RTSP, video"), ("Çözme", "nvv4l2decoder", "GPU, NVDEC"), ("Toplama", "nvstreammux", "Çok kamera"), ("Çıkarım", "nvinfer", "TensorRT FP16"), ("Takip", "nvtracker", "Nesne kimliği"), ("Çıktı", "nvdsosd", "Çizim, RTSP")],
+        "track": ["SEN ÇİZ", "TAKİP EDİLDİ", "KONTROL ET"], "alt": ["Sonuçlar", "İLGE AI projeleri", "Mimari"],
     },
 }
 
@@ -134,6 +136,24 @@ def flow(L, mobile):
     return svg(880, 201, b, L["alt"][2] + ": " + " → ".join(h for h, _ in L["flow"]) + ". " + ", ".join(L["base"]))
 
 
+def pipeline(L, mobile):
+    """DeepStream pipeline: six steps with their GStreamer element names"""
+    n, w = (2, 440) if mobile else (6, 880)
+    bw, step = (195, 215) if mobile else (128, 144.4)
+    b = ""
+    for i, (h, el, note) in enumerate(L["pipe"]):
+        x, y = 15 + i % n * step, 15 + i // n * 122
+        last = i == len(L["pipe"]) - 1
+        if not last and (i + 1) % n:
+            b += f'<path class="d" d="M{x+bw} {y+48}h{step-bw}" stroke="{GR}" stroke-width="3"/>'
+        elif not last:
+            b += f'<path class="d" d="M{x+bw/2} {y+96}v13H{15+bw/2}v13" fill="none" stroke="{GR}" stroke-width="3"/>'
+        b += r(x, y, bw, 96, CARD, GR if "TensorRT" in note else LINE) + t(x + bw / 2, y + 32, h, 16, TX, 700, "middle")
+        b += f'<text x="{x+bw/2}" y="{y+56}" font-size="12.5" fill="{CY}" text-anchor="middle" style="font-family:ui-monospace,Menlo,Consolas,monospace">{e(el)}</text>'
+        b += t(x + bw / 2, y + 79, note, 12, MU, 400, "middle")
+    return svg(w, 370 if mobile else 126, b, "DeepStream: " + " → ".join(f"{h} ({el})" for h, el, _ in L["pipe"]))
+
+
 def bottles(labels):
     """labels: ok, no cap, lifted cap, wrong colour, low fill"""
     ok, none, lifted, colour, low = labels
@@ -168,6 +188,22 @@ def monitor(labels):
     return svg(800, 450, b, "Illustration: central monitoring of servers and containers", False)
 
 
+def track(labels):
+    """labels: you draw, tracked, check this frame"""
+    b = r(0, 0, 800, 450, "#0a001c", "none", 0)
+    frames = ((0, -8, 0), (1, 14, 0), (2, 38, 1), (3, 62, 0))
+    for i, turn, hidden in frames:
+        x, y = 20 + i % 2 * 390, 18 + i // 2 * 212
+        cx, cy, c, lab = x + 120 + i * 40, y + 118, CY if i == 0 else "#fbbf24" if hidden else GR, labels[0] if i == 0 else labels[2] if hidden else labels[1]
+        b += r(x, y, 370, 202, CARD, LINE, 10) + f'<path d="M{x+10} {y+172}h350" stroke="{LINE}" stroke-width="3"/>'
+        b += f'<g transform="rotate({turn} {cx} {cy})"><rect x="{cx-34}" y="{cy-34}" width="68" height="68" rx="6" fill="#b9803f"/><path d="M{cx-34} {cy-8}h68M{cx} {cy-34}v68" stroke="#5d3a18" stroke-width="4"/></g>'
+        if hidden:
+            b += f'<rect x="{cx+8}" y="{y+52}" width="34" height="120" rx="6" fill="#2d1b5a" stroke="{LINE}" stroke-width="2"/>'
+        b += f'<rect class="{"p" if hidden else ""}" x="{cx-54}" y="{cy-54}" width="108" height="108" fill="none" stroke="{c}" stroke-width="4"/>'
+        b += f'<rect x="{x+10}" y="{y+10}" width="{len(lab)*10.6+22}" height="28" rx="5" fill="{c}"/>' + t(x + 21, y + 30, lab, 17, BG, 700) + t(x + 356, y + 30, str(i * 5 + 1), 17, MU, 600, "end")
+    return svg(800, 450, b, "Illustration: draw a box once and SAM follows the object. " + ", ".join(labels), False)
+
+
 BONES = "h-n n-s1 n-s2 s1-e1 e1-w1 s2-e2 e2-w2 s1-p1 s2-p2 p1-p2 p1-k1 k1-a1 p2-k2 k2-a2"
 
 
@@ -184,9 +220,10 @@ def pose():
 
 
 for lang, L in T.items():
-    for name, fn in (("impact", impact), ("now", now), ("flow", flow)):
+    for name, fn in (("impact", impact), ("now", now), ("flow", flow), ("pipeline", pipeline)):
         for mobile in (False, True):
             (OUT / lang / f"{name}{'-mobile' if mobile else ''}.svg").write_text(fn(L, mobile), encoding="utf-8")
     (OUT / lang / "bottling.svg").write_text(bottles(L["bottles"]), encoding="utf-8")
+    (OUT / lang / "tracking.svg").write_text(track(L["track"]), encoding="utf-8")
     (OUT / lang / "monitoring.svg").write_text(monitor(L["monitor"]), encoding="utf-8")
 (OUT / "assembly.svg").write_text(pose(), encoding="utf-8")

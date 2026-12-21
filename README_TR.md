@@ -32,8 +32,18 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 
 - **Bozmadan değiştiririm:** Yaklaşık 4.000 satırlık tek parça bir görü uygulamasını üç servise böldüm, sonuçların aynı kaldığını kayıtlı videolarla kanıtladım. Bu test her build'de çalışıyor
 - **Fabrika sahasına göre kurarım:** Sistemler internetsiz kurulur, tek komutla güncellenir, saniyeler içinde önceki sürüme döner
-- **Tekrarlanabilir sürüm çıkarırım:** Tek bir Git etiketi, masaüstü uygulamasını Linux, Windows ve macOS için test edip paketler
+- **Tekrarlanabilir sürüm çıkarırım:** Tek bir Git etiketi, masaüstü uygulamasını Linux, Windows ve macOS için test edip paketler. Bu hattı başka projelerin de kullanabileceği bir araca dönüştürdüm
+- **Ortak standart kurarım:** Şirket projeleri için Docker standardı yazdım: çalışan şablon, otomatik yapı kontrolü, rehberler ve eğitim sunumu
 - **Test yazarım:** Uzak masaüstü, filo yönetimi ve denetim ürünlerinde toplam 700+ otomatik test
+
+## 🎥 Video hatları: DeepStream ve GStreamer
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/tr/pipeline-mobile.svg"><img src="assets/tr/pipeline.svg" width="100%" alt="DeepStream: kaynak, çözme, toplama, çıkarım, takip, çıktı"></picture></p>
+
+- **DeepStream:** Tespit ve poz modelleri için DeepStream 6.3 ve CUDA içeren Docker ortamlarını kurdum; montaj hattı ve liman iş güvenliği projelerinde kullanıldı
+- **TensorRT:** YOLOv8 tespit ve poz modelleri FP16 motoruyla çalışır; toplu işleme ve özel çıktı ayrıştırma `nvinfer` üzerinden ayarlanır
+- **GStreamer:** ILGE-DESK, Wayland ekranını `pipewiresrc` ile yakalar ve yalnızca biri bağlıyken çalıştırır
+- **Sorun giderme:** Boxify, Linux'taki GStreamer ve GLib sürüm çakışmasını açılışta bulup düzeltir
 
 ## 🏭 Önceki işim · AISOFT
 
@@ -76,7 +86,9 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
   </tr>
 </table>
 
-<sub>İş kodlarım gizli. Dolum, montaj ve izleme görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
+🚢 **Ayrıca: liman iş güvenliği.** Çok kameradan baretsiz çalışanları tespit edip olaylara dönüştüren sistem. Veritabanı, API, web ve kural servislerinin Docker ortamını kurdum.
+
+<sub>İş kodlarım gizli. Dolum, montaj, izleme ve nesne takibi görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
 
 ## 📦 Açık kaynak
 
@@ -84,11 +96,19 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mtalhaYAYLA/Boxify"><img src="assets/boxify.jpg" alt="Boxify"></a>
+      <br><br>
+      <img src="assets/tr/tracking.svg" alt="Nesne takibi">
     </td>
     <td width="50%" valign="top">
       <h3>🦉 <a href="https://github.com/mtalhaYAYLA/Boxify">Boxify</a></h3>
-      Nesne tespitinin bütün adımları için masaüstü uygulaması. Nesneyi bir kez çiziyorsun, SAM 2 onu diğer karelerde takip ediyor. Bozuk etiketleri ve eğitim/doğrulama sızıntısını eğitimden önce buluyor, modelleri karşılaştırıp nerede yanıldıklarını gösteriyor.
-      <br><br>
+      Nesne tespitinin bütün adımları için Linux, Windows ve macOS'ta çalışan masaüstü uygulaması.
+      <ul>
+        <li><b>Bir kez çiz:</b> SAM 2 veya SAM 3 nesneyi dönse de önü kapansa da izler, emin olmadığı kareleri işaretler</li>
+        <li><b>Yazıyla etiketle:</b> "forklift, baret" yaz, YOLO-World veya YOLOE bulsun</li>
+        <li><b>Önce denetle:</b> Bozuk etiketi ve eğitim/doğrulama sızıntısını eğitim başlamadan bulur</li>
+        <li><b>Karşılaştır:</b> Modelleri aynı veride ölçer, nerede yanıldıklarını gösterir, MLflow'a kaydeder</li>
+        <li><b>Canlı görüntü:</b> USB, RTSP ve Hikrobot endüstriyel kameralar</li>
+      </ul>
       🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
       YOLO ve PyQt ile baret ve yelek kontrolü (ilk örnek)
       <br><br>
@@ -106,6 +126,7 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 <p align="center">
   <img src="https://img.shields.io/badge/YOLO-111F68?style=flat-square&logo=ultralytics&logoColor=white" alt="YOLO">
   <img src="https://img.shields.io/badge/DeepStream-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="DeepStream">
+  <img src="https://img.shields.io/badge/GStreamer-CF2E2E?style=flat-square" alt="GStreamer">
   <img src="https://img.shields.io/badge/TensorRT-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="TensorRT">
   <img src="https://img.shields.io/badge/Jetson-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="Jetson">
   <img src="https://img.shields.io/badge/PLC%20%C2%B7%20Modbus%20TCP-555555?style=flat-square" alt="PLC and Modbus TCP">

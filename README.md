@@ -32,8 +32,18 @@ I take computer vision from the first camera test to a running production line. 
 
 - **Change without breaking:** I split a ~4,000-line vision app into three services, then used recorded videos to prove that the results stayed identical. That test runs in every build
 - **Made for the factory floor:** systems install without internet, update with one command and roll back in seconds
-- **Repeatable releases:** one Git tag tests, builds and packages the desktop app for Linux, Windows and macOS
+- **Repeatable releases:** one Git tag tests, builds and packages the desktop app for Linux, Windows and macOS. I turned that pipeline into a tool other projects can reuse
+- **Shared standard:** I wrote a Docker standard for company projects, with a working template, automatic structure checks, guides and training slides
 - **Tested:** 700+ automated tests across the remote desktop, fleet management and inspection products
+
+## 🎥 Video pipelines: DeepStream & GStreamer
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/en/pipeline-mobile.svg"><img src="assets/en/pipeline.svg" width="100%" alt="DeepStream: source, decode, batch, infer, track, output"></picture></p>
+
+- **DeepStream:** I built Docker environments with DeepStream 6.3 and CUDA for detection and pose models, used in assembly line and port safety projects
+- **TensorRT:** YOLOv8 detection and pose models run as FP16 engines, with batching and custom output parsing configured in `nvinfer`
+- **GStreamer:** ILGE-DESK captures Wayland screens with `pipewiresrc`, and starts capturing only while someone is connected
+- **Troubleshooting:** Boxify detects and fixes GStreamer and GLib version conflicts on Linux at startup
 
 ## 🏭 Previously · AISOFT
 
@@ -76,7 +86,9 @@ I take computer vision from the first camera test to a running production line. 
   </tr>
 </table>
 
-<sub>Work code is private. The bottling, assembly and monitoring images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
+🚢 **Also: port safety.** Multi-camera hard hat detection that groups detections into events. I set up the Docker environment for its database, API, web and rule services.
+
+<sub>Work code is private. The bottling, assembly, monitoring and tracking images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
 
 ## 📦 Open source
 
@@ -84,11 +96,19 @@ I take computer vision from the first camera test to a running production line. 
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/mtalhaYAYLA/Boxify"><img src="assets/boxify.jpg" alt="Boxify"></a>
+      <br><br>
+      <img src="assets/en/tracking.svg" alt="Object tracking">
     </td>
     <td width="50%" valign="top">
       <h3>🦉 <a href="https://github.com/mtalhaYAYLA/Boxify">Boxify</a></h3>
-      Desktop app for the whole object detection workflow. Draw an object once and SAM 2 follows it across frames. It finds broken labels and train/validation leaks before training starts, then compares models and shows where they fail.
-      <br><br>
+      Desktop app for the whole object detection workflow, on Linux, Windows and macOS.
+      <ul>
+        <li><b>Draw once:</b> SAM 2 or SAM 3 follows the object through rotation and occlusion, and flags uncertain frames</li>
+        <li><b>Label by text:</b> type "forklift, helmet" and YOLO-World or YOLOE finds them</li>
+        <li><b>Check first:</b> finds broken labels and train/validation leaks before training starts</li>
+        <li><b>Compare:</b> tests models on the same data, shows where they fail and logs to MLflow</li>
+        <li><b>Live input:</b> USB, RTSP and Hikrobot industrial cameras</li>
+      </ul>
       🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
       Helmet and vest checks with YOLO and PyQt (proof of concept)
       <br><br>
@@ -106,6 +126,7 @@ I take computer vision from the first camera test to a running production line. 
 <p align="center">
   <img src="https://img.shields.io/badge/YOLO-111F68?style=flat-square&logo=ultralytics&logoColor=white" alt="YOLO">
   <img src="https://img.shields.io/badge/DeepStream-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="DeepStream">
+  <img src="https://img.shields.io/badge/GStreamer-CF2E2E?style=flat-square" alt="GStreamer">
   <img src="https://img.shields.io/badge/TensorRT-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="TensorRT">
   <img src="https://img.shields.io/badge/Jetson-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="Jetson">
   <img src="https://img.shields.io/badge/PLC%20%C2%B7%20Modbus%20TCP-555555?style=flat-square" alt="PLC and Modbus TCP">
