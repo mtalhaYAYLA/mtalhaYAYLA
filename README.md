@@ -21,6 +21,11 @@ I take computer vision from the first camera test to a running production line. 
 
 <p><picture><source media="(max-width: 767px)" srcset="assets/en/now-mobile.svg"><img src="assets/en/now.svg" width="100%" alt="GOZLE, fleet management, ILGE-DESK and ILGE-HUB"></picture></p>
 
+- **GOZLE:** operators edit recipes and draw inspection zones on the camera image, with no code changes
+- **Fleet management:** remote desktop, file transfer, software updates and remote power-on, with an audit log
+- **ILGE-DESK:** screen, clipboard and file sharing on the company's own private network
+- **ILGE-HUB:** Git hosting with PostgreSQL that keeps source code inside the company
+
 ## 🧭 How I build
 
 <p><picture><source media="(max-width: 767px)" srcset="assets/en/flow-mobile.svg"><img src="assets/en/flow.svg" width="100%" alt="Capture, AI service, logic service, operator screen"></picture></p>
@@ -34,39 +39,44 @@ I take computer vision from the first camera test to a running production line. 
 
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <img src="assets/ccr.jpg" alt="Glass fragmentation (CCR)"><br>
       <b>🔍 Glass fragmentation (CCR)</b><br>
-      Automated ECE R-43 testing: 15 min → <b>1.38 min</b>. Runs at two glass manufacturers
+      Automated ECE R-43 testing with an overhead camera and a high-resolution handheld camera. A U-Net model segments and counts the fragments in the test area. Test time: 15 min → <b>1.38 min</b>. Runs at two glass manufacturers.
     </td>
-    <td width="33%" valign="top">
-      <img src="assets/thermal.jpg" alt="Thermal monitoring"><br>
-      <b>🔥 Thermal monitoring</b><br>
-      Early detection of heat anomalies in coal stockyards
-    </td>
-    <td width="33%" valign="top">
-      <img src="assets/2dcheck.jpg" alt="TÜBİTAK 1711 (2dCheck)"><br>
-      <b>📐 TÜBİTAK 1711 (2dCheck)</b><br>
-      Glass measurement aligned to CAD drawings, plus scratch detection
+    <td width="50%" valign="top">
+      <img src="assets/en/bottling.svg" alt="Bottling line inspection"><br>
+      <b>💧 Bottling line inspection</b><br>
+      Checks every bottle for a missing, lifted or damaged cap, the wrong cap color and the water level. Runs with TensorRT on NVIDIA Jetson and rejects faulty bottles through the PLC. <b>97.9%</b> accuracy on cap and fill defects.
     </td>
   </tr>
-</table>
-<table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/bottling.svg" alt="Bottling line inspection"><br>
-      <b>💧 Bottling line inspection</b><br>
-      Cap and fill level checks on NVIDIA Jetson with automatic reject: <b>97.9%</b> accuracy
+      <img src="assets/2dcheck.jpg" alt="TÜBİTAK 1711 (2dCheck)"><br>
+      <b>📐 TÜBİTAK 1711 (2dCheck)</b><br>
+      Finds scratches and defects on glass, and measures it with sub-pixel edge detection aligned to CAD (DXF) drawings. Industrial camera with a PLC-controlled conveyor.
     </td>
     <td width="50%" valign="top">
       <img src="assets/assembly.svg" alt="Assembly line analysis"><br>
       <b>🦾 Assembly line analysis</b><br>
-      Multi-camera tracking and pose estimation with DeepStream, in a team of two
+      Turns multi-camera detection and pose data into worker activities, operations and work cycles, with NVIDIA DeepStream. Built in a team of two, then adapted to other production lines.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/thermal.jpg" alt="Thermal monitoring"><br>
+      <b>🔥 Thermal monitoring</b><br>
+      Pan-tilt thermal cameras scan coal stockyards along set routes. The system links each reading to a real camera angle and warns operators about heat anomalies early.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/en/monitoring.svg" alt="Central monitoring"><br>
+      <b>📡 Central monitoring</b><br>
+      Watches CPU, GPU, disk, logs and Docker containers on deployed systems. Finds new errors, filters repeats and emails a report with the full error trace.
     </td>
   </tr>
 </table>
 
-<sub>Work code is private. The bottling and assembly images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
+<sub>Work code is private. The bottling, assembly and monitoring images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
 
 ## 📦 Open source
 
@@ -77,7 +87,7 @@ I take computer vision from the first camera test to a running production line. 
     </td>
     <td width="50%" valign="top">
       <h3>🦉 <a href="https://github.com/mtalhaYAYLA/Boxify">Boxify</a></h3>
-      Desktop app for the whole object detection workflow: frame extraction, labeling, dataset checks, training, error analysis and export.
+      Desktop app for the whole object detection workflow. Draw an object once and SAM 2 follows it across frames. It finds broken labels and train/validation leaks before training starts, then compares models and shows where they fail.
       <br><br>
       🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
       Helmet and vest checks with YOLO and PyQt (proof of concept)
@@ -104,6 +114,8 @@ I take computer vision from the first camera test to a running production line. 
 
 ## 🎓 42 School
 
+I completed 100% of the 42 common core (October 2022 – February 2025). ⭐ marks projects passed with the bonus part.
+
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -118,15 +130,17 @@ I take computer vision from the first camera test to a running production line. 
 
 | | Project | Topic | |
 |:-:|:--|:--|:-:|
-| 📚 | [**Libft**](https://github.com/mtalhaYAYLA/42Cursus-Libft) | My own C library | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 📄 | [**Get Next Line**](https://github.com/mtalhaYAYLA/42Cursus-Get_Next_Line) | Reading a file descriptor line by line | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📚 | [**Libft**](https://github.com/mtalhaYAYLA/42Cursus-Libft) ⭐ | My own C library | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📄 | [**Get Next Line**](https://github.com/mtalhaYAYLA/42Cursus-Get_Next_Line) ⭐ | Reading a file descriptor line by line | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
 | 🖨️ | [**ft_printf**](https://github.com/mtalhaYAYLA/42Cursus-ft_Printf) | Reimplementation of <code>printf</code> | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
 | 📡 | [**minitalk**](https://github.com/mtalhaYAYLA/42Cursus-miniTalk) | Messaging between processes with Unix signals | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 🎮 | [**so_long**](https://github.com/mtalhaYAYLA/42Cursus-So_Long) | Small 2D game | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 🔀 | [**push_swap**](https://github.com/mtalhaYAYLA/42Cursus-Push_Swap) | Sorting with two stacks and few moves | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 🍝 | [**Philosophers**](https://github.com/mtalhaYAYLA/42Cursus-Philosophers) | Threads and mutexes | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🎮 | [**so_long**](https://github.com/mtalhaYAYLA/42Cursus-So_Long) ⭐ | Small 2D game | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🔀 | [**push_swap**](https://github.com/mtalhaYAYLA/42Cursus-Push_Swap) ⭐ | Sorting with two stacks and few moves | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🍝 | [**Philosophers**](https://github.com/mtalhaYAYLA/42Cursus-Philosophers) ⭐ | Threads and mutexes | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🕹️ | **cub3D** ⭐ | 3D maze game with raycasting | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
 | 🌐 | [**NetPractice**](https://github.com/mtalhaYAYLA/42Cursus-NetPractice) | IP addressing and subnets | ![TCP/IP](https://img.shields.io/badge/TCP%2FIP-555555?style=flat-square&logoColor=white) |
 | 🧱 | [**C++ Modules**](https://github.com/mtalhaYAYLA/42Cursus-CPP_Modules) | Object-oriented programming | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
+| 💬 | **ft_irc** ⭐ | IRC server in C++98 that works with standard clients | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
 | 🐳 | [**Inception**](https://github.com/mtalhaYAYLA/42Cursus-Inception) | Multi-container infrastructure | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) |
 
 ## 📬 Contact

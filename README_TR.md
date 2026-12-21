@@ -21,6 +21,11 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 
 <p><picture><source media="(max-width: 767px)" srcset="assets/tr/now-mobile.svg"><img src="assets/tr/now.svg" width="100%" alt="GOZLE, filo yönetimi, ILGE-DESK ve ILGE-HUB"></picture></p>
 
+- **GOZLE:** Operatör, kod değişmeden reçeteyi düzenler ve kamera görüntüsü üzerinde kontrol bölgelerini çizer
+- **Filo yönetimi:** Uzak masaüstü, dosya aktarımı, yazılım güncelleme ve bilgisayarı uzaktan açma; yapılan işlemler kayıt altında
+- **ILGE-DESK:** Şirketin kendi özel ağı üzerinden ekran, pano ve dosya paylaşımı
+- **ILGE-HUB:** Kaynak kodu şirket içinde tutan, PostgreSQL tabanlı Git sunucusu
+
 ## 🧭 Nasıl çalışıyorum
 
 <p><picture><source media="(max-width: 767px)" srcset="assets/tr/flow-mobile.svg"><img src="assets/tr/flow.svg" width="100%" alt="Görüntü alma, AI servisi, logic servisi, operatör ekranı"></picture></p>
@@ -34,39 +39,44 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <img src="assets/ccr.jpg" alt="Cam kırılma analizi (CCR)"><br>
       <b>🔍 Cam kırılma analizi (CCR)</b><br>
-      Otomatik ECE R-43 testi: 15 dk → <b>1,38 dk</b>. İki cam üreticisinde çalışıyor
+      Tepe kamerası ve yüksek çözünürlüklü el kamerasıyla otomatik ECE R-43 testi. U-Net modeli test alanındaki parçaları ayırıp sayıyor. Test süresi: 15 dk → <b>1,38 dk</b>. İki cam üreticisinde çalışıyor.
     </td>
-    <td width="33%" valign="top">
-      <img src="assets/thermal.jpg" alt="Termal izleme"><br>
-      <b>🔥 Termal izleme</b><br>
-      Kömür sahalarında ısı anomalilerinin erken tespiti
-    </td>
-    <td width="33%" valign="top">
-      <img src="assets/2dcheck.jpg" alt="TÜBİTAK 1711 (2dCheck)"><br>
-      <b>📐 TÜBİTAK 1711 (2dCheck)</b><br>
-      CAD çizimine hizalı cam ölçümü ve çizik tespiti
+    <td width="50%" valign="top">
+      <img src="assets/tr/bottling.svg" alt="Su dolum hattı denetimi"><br>
+      <b>💧 Su dolum hattı denetimi</b><br>
+      Her şişede kapak var mı, kalkık mı, kusurlu mu, rengi doğru mu ve su seviyesi yeterli mi kontrol ediyor. NVIDIA Jetson üzerinde TensorRT ile çalışıyor, hatalı şişeyi PLC ile hattan ayırıyor. Kapak ve dolum hatalarında <b>%97,9</b> doğruluk.
     </td>
   </tr>
-</table>
-<table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/bottling.svg" alt="Su dolum hattı denetimi"><br>
-      <b>💧 Su dolum hattı denetimi</b><br>
-      NVIDIA Jetson üzerinde kapak ve seviye kontrolü, otomatik red: <b>%97,9</b> doğruluk
+      <img src="assets/2dcheck.jpg" alt="TÜBİTAK 1711 (2dCheck)"><br>
+      <b>📐 TÜBİTAK 1711 (2dCheck)</b><br>
+      Camdaki çizik ve kusurları buluyor, CAD (DXF) çizimine hizalayıp sub-pixel kenar tespitiyle ölçüyor. Endüstriyel kamera ve PLC kontrollü konveyörle çalışıyor.
     </td>
     <td width="50%" valign="top">
       <img src="assets/assembly.svg" alt="Montaj hattı analizi"><br>
       <b>🦾 Montaj hattı analizi</b><br>
-      DeepStream ile çok kameralı takip ve poz tahmini, 2 kişilik ekip
+      NVIDIA DeepStream ile çok kameradan gelen tespit ve poz verisini işçi aktivitesine, operasyona ve iş çevrimine dönüştürüyor. 2 kişilik ekiple geliştirildi, başka üretim hatlarına da uyarlandı.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/thermal.jpg" alt="Termal izleme"><br>
+      <b>🔥 Termal izleme</b><br>
+      Hareketli termal kameralar kömür sahasını belirli rotalarda tarıyor. Sistem her ölçümü kameranın gerçek açısıyla eşleştirip ısı anomalilerini operatöre erkenden bildiriyor.
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/tr/monitoring.svg" alt="Merkezi izleme"><br>
+      <b>📡 Merkezi izleme</b><br>
+      Sahadaki sistemlerin CPU, GPU, disk, log ve Docker konteynerlerini izliyor. Yeni hataları buluyor, tekrarları eliyor ve hata ayrıntısıyla e-posta gönderiyor.
     </td>
   </tr>
 </table>
 
-<sub>İş kodlarım gizli. Dolum ve montaj görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
+<sub>İş kodlarım gizli. Dolum, montaj ve izleme görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
 
 ## 📦 Açık kaynak
 
@@ -77,7 +87,7 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
     </td>
     <td width="50%" valign="top">
       <h3>🦉 <a href="https://github.com/mtalhaYAYLA/Boxify">Boxify</a></h3>
-      Nesne tespitinin bütün adımları için masaüstü uygulaması: kare çıkarma, etiketleme, veri denetimi, eğitim, hata analizi ve dışa aktarma.
+      Nesne tespitinin bütün adımları için masaüstü uygulaması. Nesneyi bir kez çiziyorsun, SAM 2 onu diğer karelerde takip ediyor. Bozuk etiketleri ve eğitim/doğrulama sızıntısını eğitimden önce buluyor, modelleri karşılaştırıp nerede yanıldıklarını gösteriyor.
       <br><br>
       🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
       YOLO ve PyQt ile baret ve yelek kontrolü (ilk örnek)
@@ -104,6 +114,8 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 
 ## 🎓 42 School
 
+42 ortak çekirdeğini (common core) %100 tamamladım (Ekim 2022 – Şubat 2025). ⭐ işaretli projeler bonus bölümüyle geçti.
+
 <table>
   <tr>
     <td width="50%" valign="top">
@@ -118,15 +130,17 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 
 | | Proje | Konu | |
 |:-:|:--|:--|:-:|
-| 📚 | [**Libft**](https://github.com/mtalhaYAYLA/42Cursus-Libft) | Kendi C kütüphanem | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 📄 | [**Get Next Line**](https://github.com/mtalhaYAYLA/42Cursus-Get_Next_Line) | Dosyayı satır satır okuma | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📚 | [**Libft**](https://github.com/mtalhaYAYLA/42Cursus-Libft) ⭐ | Kendi C kütüphanem | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📄 | [**Get Next Line**](https://github.com/mtalhaYAYLA/42Cursus-Get_Next_Line) ⭐ | Dosyayı satır satır okuma | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
 | 🖨️ | [**ft_printf**](https://github.com/mtalhaYAYLA/42Cursus-ft_Printf) | <code>printf</code> fonksiyonunun yeniden yazımı | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
 | 📡 | [**minitalk**](https://github.com/mtalhaYAYLA/42Cursus-miniTalk) | Unix sinyalleriyle süreçler arası mesajlaşma | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 🎮 | [**so_long**](https://github.com/mtalhaYAYLA/42Cursus-So_Long) | Küçük bir 2D oyun | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 🔀 | [**push_swap**](https://github.com/mtalhaYAYLA/42Cursus-Push_Swap) | İki yığınla, az hamlede sıralama | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
-| 🍝 | [**Philosophers**](https://github.com/mtalhaYAYLA/42Cursus-Philosophers) | Thread ve mutex kullanımı | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🎮 | [**so_long**](https://github.com/mtalhaYAYLA/42Cursus-So_Long) ⭐ | Küçük bir 2D oyun | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🔀 | [**push_swap**](https://github.com/mtalhaYAYLA/42Cursus-Push_Swap) ⭐ | İki yığınla, az hamlede sıralama | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🍝 | [**Philosophers**](https://github.com/mtalhaYAYLA/42Cursus-Philosophers) ⭐ | Thread ve mutex kullanımı | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🕹️ | **cub3D** ⭐ | Raycasting ile 3D labirent oyunu | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
 | 🌐 | [**NetPractice**](https://github.com/mtalhaYAYLA/42Cursus-NetPractice) | IP adresleme ve alt ağlar | ![TCP/IP](https://img.shields.io/badge/TCP%2FIP-555555?style=flat-square&logoColor=white) |
 | 🧱 | [**C++ Modules**](https://github.com/mtalhaYAYLA/42Cursus-CPP_Modules) | Nesne yönelimli programlama | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
+| 💬 | **ft_irc** ⭐ | Standart istemcilerle çalışan, C++98 ile yazılmış IRC sunucusu | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
 | 🐳 | [**Inception**](https://github.com/mtalhaYAYLA/42Cursus-Inception) | Çok konteynerli altyapı | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) |
 
 ## 📬 İletişim

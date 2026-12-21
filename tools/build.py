@@ -17,7 +17,8 @@ T = {
         "flow": [("Capture", ["Industrial cameras", "RTSP, PLC signals"]), ("AI service", ["Detection, tracking", "TensorRT, DeepStream"]),
                  ("Logic service", ["Process rules", "and recipes"]), ("Operator", ["Live screen", "Reports, reject signal"])],
         "base": ["Docker Compose", "Regression tests in the build", "Offline install", "One-command rollback"],
-        "ok": "OK", "alt": ["Results", "Projects at ILGE AI", "Architecture"],
+        "bottles": ["OK", "NO CAP", "LIFTED CAP", "WRONG COLOR", "LOW FILL"],
+        "monitor": ["Containers", "New error found", "Email sent"], "alt": ["Results", "Projects at ILGE AI", "Architecture"],
     },
     "tr": {
         "impact": [("15 → 1,38 dk", "cam test süresi (ECE R-43)"), ("%97,9", "kapak ve dolum hatası doğruluğu"),
@@ -29,7 +30,8 @@ T = {
         "flow": [("Görüntü alma", ["Endüstriyel kamera", "RTSP, PLC sinyali"]), ("AI servisi", ["Tespit, takip", "TensorRT, DeepStream"]),
                  ("Logic servisi", ["Süreç kuralları", "ve reçeteler"]), ("Operatör", ["Canlı ekran", "Rapor, red sinyali"])],
         "base": ["Docker Compose", "Build içinde regresyon testi", "İnternetsiz kurulum", "Tek komutla geri alma"],
-        "ok": "OK", "alt": ["Sonuçlar", "İLGE AI projeleri", "Mimari"],
+        "bottles": ["OK", "KAPAK YOK", "KALKIK KAPAK", "YANLIŞ RENK", "EKSİK DOLUM"],
+        "monitor": ["Konteynerler", "Yeni hata bulundu", "E-posta gitti"], "alt": ["Sonuçlar", "İLGE AI projeleri", "Mimari"],
     },
 }
 
@@ -132,18 +134,38 @@ def flow(L, mobile):
     return svg(880, 201, b, L["alt"][2] + ": " + " → ".join(h for h, _ in L["flow"]) + ". " + ", ".join(L["base"]))
 
 
-def bottles():
+def bottles(labels):
+    """labels: ok, no cap, lifted cap, wrong colour, low fill"""
+    ok, none, lifted, colour, low = labels
     b = '<defs><clipPath id="c"><rect width="800" height="450"/></clipPath></defs><g clip-path="url(#c)">' + r(0, 0, 800, 450, "#0a001c", "none", 0)
-    b += f'<rect y="356" width="800" height="26" fill="{CARD}"/><path d="M0 356H800M0 382H800" stroke="{LINE}" stroke-width="3"/><g transform="translate(0 0)">'
-    for i in range(6):
-        x, bad = 70 + i * 130, i == 3
-        lv = 210 if bad else 165
-        b += f'<path d="M{x+18} 90h24v28c0 14 18 18 18 40v186a12 12 0 0 1-12 12H{x+12}a12 12 0 0 1-12-12V158c0-22 18-26 18-40z" fill="#9bdcf0" fill-opacity=".16" stroke="#9bdcf0" stroke-width="3"/>'
-        b += f'<path d="M{x+2} {lv}h56v{333-lv}a10 10 0 0 1-10 10H{x+12}a10 10 0 0 1-10-10z" fill="{CY}" fill-opacity=".45"/>'
-        b += f'<rect x="{x+15}" y="74" width="30" height="18" rx="3" fill="{CY}"/>'
-        b += f'<rect class="{"p" if bad else ""}" x="{x-14}" y="58" width="88" height="306" fill="none" stroke="{RD if bad else GR}" stroke-width="4"/>'
-        b += f'<rect x="{x-16}" y="34" width="{66 if bad else 46}" height="25" fill="{RD if bad else GR}"/>' + t(x - 9, 53, "LOW" if bad else "OK", 18, BG, 700)
-    return svg(800, 450, b + "</g></g>", "Illustration: fill level inspection on a bottling line", False)
+    b += f'<rect y="386" width="800" height="26" fill="{CARD}"/><path d="M0 386H800M0 412H800" stroke="{LINE}" stroke-width="3"/>'
+    for i, lab in enumerate(labels):
+        x, bad = 50 + i * 160, lab != ok
+        lv, c = 240 if lab == low else 195, RD if bad else GR
+        b += f'<path d="M{x+18} 120h24v28c0 14 18 18 18 40v186a12 12 0 0 1-12 12H{x+12}a12 12 0 0 1-12-12V188c0-22 18-26 18-40z" fill="#9bdcf0" fill-opacity=".16" stroke="#9bdcf0" stroke-width="3"/>'
+        b += f'<path d="M{x+2} {lv}h56v{372-lv}a10 10 0 0 1-10 10H{x+12}a10 10 0 0 1-10-10z" fill="{CY}" fill-opacity=".45"/>'
+        if lab != none:
+            turn = f'transform="rotate(-20 {x+30} 98) translate(0 -7)"' if lab == lifted else ""
+            b += f'<rect x="{x+14}" y="101" width="32" height="20" rx="3" fill="{"#fb923c" if lab == colour else CY}" {turn}/>'
+        box = (x - 24, 176, 108, 216) if lab == low else (x - 14, 76, 88, 62) if bad else (x - 24, 76, 108, 316)
+        b += f'<rect class="{"p" if bad else ""}" x="{box[0]}" y="{box[1]}" width="{box[2]}" height="{box[3]}" fill="none" stroke="{c}" stroke-width="4"/>'
+        b += f'<rect x="{x-45}" y="28" width="150" height="32" rx="4" fill="{c}"/>' + t(x + 30, 50, lab, 17, BG, 700, "middle")
+    return svg(800, 450, b + "</g>", "Illustration: cap and fill level inspection. " + ", ".join(labels), False)
+
+
+def monitor(labels):
+    """labels: containers, new error, email sent"""
+    b = r(0, 0, 800, 450, "#0a001c", "none", 0) + r(40, 40, 720, 370, CARD, LINE, 14)
+    for i, (n, v) in enumerate((("CPU", 42), ("GPU", 71), ("RAM", 58), ("DISK", 91))):
+        y, c = 92 + i * 48, RD if v > 90 else CY
+        b += t(70, y + 6, n, 20, TX, 700) + r(142, y - 10, 230, 18, BG, LINE, 9) + f'<rect x="142" y="{y-10}" width="{v*2.3}" height="18" rx="9" fill="{c}"/>' + t(386, y + 6, f"{v}%", 18, MU)
+    b += t(470, 98, labels[0], 20, TX, 700)
+    for i in range(12):
+        x, y, bad = 470 + i % 4 * 64, 116 + i // 4 * 48, i == 6
+        b += f'<rect class="{"p" if bad else ""}" x="{x}" y="{y}" width="52" height="36" rx="6" fill="{BG}" stroke="{RD if bad else GR}" stroke-width="3"/><path d="M{x+12} {y+18}h28" stroke="{RD if bad else GR}" stroke-width="4"/>'
+    b += r(70, 300, 660, 76, BG, RD, 10) + f'<circle class="p" cx="106" cy="338" r="14" fill="{RD}"/>' + t(106, 345, "!", 20, BG, 700, "middle") + t(138, 345, labels[1], 21, TX, 600)
+    b += f'<path class="d" d="M420 338h80" stroke="{CY}" stroke-width="4"/><path d="M522 320h48v36h-48zM522 320l24 20 24-20" fill="none" stroke="{CY}" stroke-width="4"/>' + t(588, 345, labels[2], 21, CY, 600)
+    return svg(800, 450, b, "Illustration: central monitoring of servers and containers", False)
 
 
 BONES = "h-n n-s1 n-s2 s1-e1 e1-w1 s2-e2 e2-w2 s1-p1 s2-p2 p1-p2 p1-k1 k1-a1 p2-k2 k2-a2"
@@ -165,5 +187,6 @@ for lang, L in T.items():
     for name, fn in (("impact", impact), ("now", now), ("flow", flow)):
         for mobile in (False, True):
             (OUT / lang / f"{name}{'-mobile' if mobile else ''}.svg").write_text(fn(L, mobile), encoding="utf-8")
-(OUT / "bottling.svg").write_text(bottles(), encoding="utf-8")
+    (OUT / lang / "bottling.svg").write_text(bottles(L["bottles"]), encoding="utf-8")
+    (OUT / lang / "monitoring.svg").write_text(monitor(L["monitor"]), encoding="utf-8")
 (OUT / "assembly.svg").write_text(pose(), encoding="utf-8")
