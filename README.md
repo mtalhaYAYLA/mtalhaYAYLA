@@ -40,7 +40,25 @@ I take computer vision from the first camera test to a running production line. 
 
 <p><picture><source media="(max-width: 767px)" srcset="assets/en/pipeline-mobile.svg"><img src="assets/en/pipeline.svg" width="100%" alt="DeepStream: source, decode, batch, infer, track, output"></picture></p>
 
-- **DeepStream:** I built Docker environments with DeepStream 6.3 and CUDA for detection and pose models, used in assembly line and port safety projects
+The two large projects where I used DeepStream and GStreamer the most, built with the AISOFT team:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/en/tofas.svg" alt="TOFAŞ worker activity"><br>
+      <b>🚗 TOFAŞ · Automotive production lines</b><br>
+      Turns camera streams from the assembly, die and suspension lines into worker activity, operations and work cycles.<br><br><b>Pipeline:</b> RTSP → DeepStream → YOLOv8 pose (TensorRT) → NvDCF tracking → GRU activity model<br><b>Output:</b> 30 minute reports by area and shift, die numbers read with OCR
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/en/ugurlu.svg" alt="Uğurlu machine and robot status"><br>
+      <b>🏭 Uğurlu Oto Cam · Production monitoring</b><br>
+      Watches glass machines and robots, detects stops and abnormal states, and measures robot cycle times for the factory's MES screens.<br><br><b>Pipeline:</b> RTSP → GStreamer → DeepStream → YOLOv8 (TensorRT) → tracking → rules<br><b>Reliability:</b> a camera that drops is reconnected on its own while the others keep running
+    </td>
+  </tr>
+</table>
+
+- **Deployment:** I set up the DeepStream 6.3 and CUDA Docker environments for the TOFAŞ and port safety projects
+- **DeepStream 9 & MCP:** I keep up with new releases. I use NVIDIA's Inference Builder MCP server to generate pipelines from an AI coding assistant, have been porting a 6.3 pipeline to 9, and built a demo with 30 simultaneous 1080p streams
 - **TensorRT:** YOLOv8 detection and pose models run as FP16 engines, with batching and custom output parsing configured in `nvinfer`
 - **GStreamer:** ILGE-DESK captures Wayland screens with `pipewiresrc`, and starts capturing only while someone is connected
 - **Troubleshooting:** Boxify detects and fixes GStreamer and GLib version conflicts on Linux at startup
@@ -88,7 +106,7 @@ I take computer vision from the first camera test to a running production line. 
 
 🚢 **Also: port safety.** Multi-camera hard hat detection that groups detections into events. I set up the Docker environment for its database, API, web and rule services.
 
-<sub>Work code is private. The bottling, assembly, monitoring and tracking images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
+<sub>Work code is private. The bottling, assembly, monitoring, tracking and timeline images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
 
 ## 📦 Open source
 

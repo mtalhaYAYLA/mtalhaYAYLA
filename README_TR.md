@@ -40,7 +40,25 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 
 <p><picture><source media="(max-width: 767px)" srcset="assets/tr/pipeline-mobile.svg"><img src="assets/tr/pipeline.svg" width="100%" alt="DeepStream: kaynak, çözme, toplama, çıkarım, takip, çıktı"></picture></p>
 
-- **DeepStream:** Tespit ve poz modelleri için DeepStream 6.3 ve CUDA içeren Docker ortamlarını kurdum; montaj hattı ve liman iş güvenliği projelerinde kullanıldı
+DeepStream ve GStreamer'ı en yoğun kullandığım, AISOFT ekibiyle geliştirdiğimiz iki büyük proje:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/tr/tofas.svg" alt="TOFAŞ işçi aktivitesi"><br>
+      <b>🚗 TOFAŞ · Otomotiv üretim hatları</b><br>
+      Montaj, kalıp ve süspansiyon hatlarındaki kamera görüntüsünü işçi aktivitesine, operasyona ve iş çevrimine dönüştürüyor.<br><br><b>Hat:</b> RTSP → DeepStream → YOLOv8 poz (TensorRT) → NvDCF takip → GRU aktivite modeli<br><b>Çıktı:</b> Alan ve vardiya bazında 30 dakikalık raporlar, OCR ile okunan kalıp numaraları
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/tr/ugurlu.svg" alt="Uğurlu makine ve robot durumu"><br>
+      <b>🏭 Uğurlu Oto Cam · Üretim izleme (MES)</b><br>
+      Cam makinelerini ve robotları izliyor, duruşları ve anormal durumları buluyor, robot çevrim sürelerini ölçüp fabrikanın MES ekranlarına aktarıyor.<br><br><b>Hat:</b> RTSP → GStreamer → DeepStream → YOLOv8 (TensorRT) → takip → kural motoru<br><b>Süreklilik:</b> Bağlantısı kopan kamera kendiliğinden yeniden bağlanıyor, diğerleri çalışmaya devam ediyor
+    </td>
+  </tr>
+</table>
+
+- **Kurulum:** TOFAŞ ve liman iş güvenliği projelerinin DeepStream 6.3 ve CUDA içeren Docker ortamlarını kurdum
+- **DeepStream 9 ve MCP:** Yeni sürümleri takip ediyorum. NVIDIA'nın Inference Builder MCP sunucusuyla yapay zeka asistanı üzerinden video hattı üretiyorum; 6.3'teki bir hattı 9'a taşıma çalışması ve aynı anda 30 adet 1080p yayın işleyen bir demo yaptım
 - **TensorRT:** YOLOv8 tespit ve poz modelleri FP16 motoruyla çalışır; toplu işleme ve özel çıktı ayrıştırma `nvinfer` üzerinden ayarlanır
 - **GStreamer:** ILGE-DESK, Wayland ekranını `pipewiresrc` ile yakalar ve yalnızca biri bağlıyken çalıştırır
 - **Sorun giderme:** Boxify, Linux'taki GStreamer ve GLib sürüm çakışmasını açılışta bulup düzeltir
@@ -88,7 +106,7 @@ Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hat
 
 🚢 **Ayrıca: liman iş güvenliği.** Çok kameradan baretsiz çalışanları tespit edip olaylara dönüştüren sistem. Veritabanı, API, web ve kural servislerinin Docker ortamını kurdum.
 
-<sub>İş kodlarım gizli. Dolum, montaj, izleme ve nesne takibi görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
+<sub>İş kodlarım gizli. Dolum, montaj, izleme, nesne takibi ve zaman çizelgesi görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
 
 ## 📦 Açık kaynak
 

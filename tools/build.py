@@ -19,6 +19,10 @@ T = {
         "base": ["Docker Compose", "Regression tests in the build", "Offline install", "One-command rollback"],
         "bottles": ["OK", "NO CAP", "LIFTED CAP", "WRONG COLOR", "LOW FILL"],
         "monitor": ["Containers", "New error found", "Email sent"], "pipe": [("Source", "uridecodebin", "RTSP, video files"), ("Decode", "nvv4l2decoder", "GPU, NVDEC"), ("Batch", "nvstreammux", "Many cameras"), ("Infer", "nvinfer", "TensorRT FP16"), ("Track", "nvtracker", "Object IDs"), ("Output", "nvdsosd", "Overlay, RTSP")],
+        "tofas": {"title": "Worker activity by production line", "legend": ["Working", "Standing", "Walking"],
+                  "rows": [("Assembly", "operations, cycles", [(0, 26), (1, 12), (0, 22), (2, 10), (0, 30)]), ("Die shop", "die number by OCR", [(2, 12), (0, 34), (1, 16), (0, 28), (2, 10)]), ("Suspension", "30 min reports", [(0, 18), (2, 14), (0, 30), (1, 20), (0, 18)])]},
+        "ugurlu": {"title": "Machine and robot status", "legend": ["Running", "Idle", "Robot cycle", "Abnormal"],
+                   "rows": [("Glass machine", "running or stopped", [(0, 34), (1, 14), (0, 26), (3, 10), (0, 16)]), ("Robot", "cycle times", [(2, 14), (1, 4), (2, 14), (1, 4), (2, 14), (1, 4), (2, 22), (1, 6), (2, 18)]), ("Shift report", "total durations", [(0, 32), (1, 10), (0, 34), (3, 8), (0, 16)])]},
         "track": ["YOU DRAW", "TRACKED", "PLEASE CHECK"], "alt": ["Results", "Projects at ILGE AI", "Architecture"],
     },
     "tr": {
@@ -33,6 +37,10 @@ T = {
         "base": ["Docker Compose", "Build içinde regresyon testi", "İnternetsiz kurulum", "Tek komutla geri alma"],
         "bottles": ["OK", "KAPAK YOK", "KALKIK KAPAK", "YANLIŞ RENK", "EKSİK DOLUM"],
         "monitor": ["Konteynerler", "Yeni hata bulundu", "E-posta gitti"], "pipe": [("Kaynak", "uridecodebin", "RTSP, video"), ("Çözme", "nvv4l2decoder", "GPU, NVDEC"), ("Toplama", "nvstreammux", "Çok kamera"), ("Çıkarım", "nvinfer", "TensorRT FP16"), ("Takip", "nvtracker", "Nesne kimliği"), ("Çıktı", "nvdsosd", "Çizim, RTSP")],
+        "tofas": {"title": "Üretim hattına göre işçi aktivitesi", "legend": ["Çalışıyor", "Duruyor", "Yürüyor"],
+                  "rows": [("Montaj", "operasyon, çevrim", [(0, 26), (1, 12), (0, 22), (2, 10), (0, 30)]), ("Kalıp", "OCR ile kalıp no", [(2, 12), (0, 34), (1, 16), (0, 28), (2, 10)]), ("Süspansiyon", "30 dk raporlar", [(0, 18), (2, 14), (0, 30), (1, 20), (0, 18)])]},
+        "ugurlu": {"title": "Makine ve robot durumu", "legend": ["Çalışıyor", "Bekliyor", "Robot çevrimi", "Anormal"],
+                   "rows": [("Cam makinesi", "çalışıyor / durdu", [(0, 34), (1, 14), (0, 26), (3, 10), (0, 16)]), ("Robot", "çevrim süreleri", [(2, 14), (1, 4), (2, 14), (1, 4), (2, 14), (1, 4), (2, 22), (1, 6), (2, 18)]), ("Vardiya raporu", "toplam süreler", [(0, 32), (1, 10), (0, 34), (3, 8), (0, 16)])]},
         "track": ["SEN ÇİZ", "TAKİP EDİLDİ", "KONTROL ET"], "alt": ["Sonuçlar", "İLGE AI projeleri", "Mimari"],
     },
 }
@@ -204,6 +212,25 @@ def track(labels):
     return svg(800, 450, b, "Illustration: draw a box once and SAM follows the object. " + ", ".join(labels), False)
 
 
+def timeline(L):
+    """L: title, rows [(name, note, [(state, width), ...])], legend. Widths of a row add up to 100."""
+    colors = (GR, "#fbbf24", CY, "#ff6b81")
+    b = r(0, 0, 800, 450, "#0a001c", "none", 0) + t(28, 48, L["title"], 23, TX, 700)
+    for i, (name, note, segs) in enumerate(L["rows"]):
+        y = 76 + i * 100
+        b += r(20, y, 760, 88, CARD, LINE, 10) + t(38, y + 40, name, 20, TX, 700) + t(38, y + 66, note, 16, MU)
+        x = 262
+        for state, width in segs:
+            b += f'<rect x="{x}" y="{y+22}" width="{width*5-4}" height="44" rx="5" fill="{colors[state]}"/>'
+            x += width * 5
+    x = 38
+    for i, name in enumerate(L["legend"]):
+        b += f'<rect x="{x}" y="396" width="20" height="20" rx="4" fill="{colors[i]}"/>' + t(x + 30, 413, name, 18, TX, 600)
+        x += len(name) * 11 + 66
+    b += '<path class="p" d="M700 70V376" stroke="#ffffff" stroke-width="3"/>'
+    return svg(800, 450, b, "Illustration: " + L["title"] + ": " + ", ".join(L["legend"]), False)
+
+
 BONES = "h-n n-s1 n-s2 s1-e1 e1-w1 s2-e2 e2-w2 s1-p1 s2-p2 p1-p2 p1-k1 k1-a1 p2-k2 k2-a2"
 
 
@@ -225,5 +252,7 @@ for lang, L in T.items():
             (OUT / lang / f"{name}{'-mobile' if mobile else ''}.svg").write_text(fn(L, mobile), encoding="utf-8")
     (OUT / lang / "bottling.svg").write_text(bottles(L["bottles"]), encoding="utf-8")
     (OUT / lang / "tracking.svg").write_text(track(L["track"]), encoding="utf-8")
+    (OUT / lang / "tofas.svg").write_text(timeline(L["tofas"]), encoding="utf-8")
+    (OUT / lang / "ugurlu.svg").write_text(timeline(L["ugurlu"]), encoding="utf-8")
     (OUT / lang / "monitoring.svg").write_text(monitor(L["monitor"]), encoding="utf-8")
 (OUT / "assembly.svg").write_text(pose(), encoding="utf-8")
