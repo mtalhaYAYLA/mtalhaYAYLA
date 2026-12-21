@@ -1,64 +1,140 @@
-![alternatif_metin](https://user-images.githubusercontent.com/58959408/232639433-cb0aea21-66f0-4508-a771-85e2089c5a87.gif)
-
-<h1 align="center">Hi 👋, I'm Talha</h1>
-<h3 align="center">A passionate developer from Turkey</h3>
-
-- 👀 I’m interested in **Software,Machine,Entrepreneurship,Electronic**
-
-- 🌱 I’m currently learning **C** **,** **C++** **,** **SWİFT** and **PYTHON**
-
-- 📫 How to reach me **m.talha.yayla@gmail.com**
-
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://www.linkedin.com/in/muhammed-talha-yayla-3a26481a8/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="Muhammed Talha YAYLA" height="30" width="40" /></a>
-<a href="https://www.instagram.com/yaylabey41/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="mtalhaYAYLA" height="30" width="40" /></a>
-
-  
-#### 🔧 Technologies & Tools
-#### Programing Languages:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/c%2B%2B-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-%2300599C.svg?style=for-the-badge&logo=swift&logoColor=yellow)
-![Python](https://img.shields.io/badge/python-%2314354C.svg?style=for-the-badge&logo=python&logoColor=white)
-<a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a>
-
-#### My Favorite IDEs/Editors:
-![Vim](https://img.shields.io/badge/VIM-%2311AB00.svg?style=for-the-badge&logo=vim&logoColor=white)
-![Visual Studio Code](https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![XCode](https://img.shields.io/badge/Xcode-%230D597F.svg?style=for-the-badge&logo=Xcode&logoColor=white)
-
-#### Operating Systems I worked with:
-![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![iOS](https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=ios&logoColor=white)
-![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=mtalhaYAYLA&layout=donut)](https://github.com/anuraghazra/github-readme-stats)
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=mtalhaYAYLA&layout=compact)](https://github.com/anuraghazra/github-readme-stats)
-
-[![myayla's 42 stats](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/stats?cursusId=21&coalitionId=361)](https://github.com/JaeSeoKim/badge42)
-
-
 <p align="center">
-    <img width="150" src="https://komarev.com/ghpvc/?username=mtalhaYAYLA" alt="Profil wievers"></p>
-
-
-|			Finished				| Description	| Projects |
-|:---------------:|:-----------:|:----:|
-[libft (circle 0)](https://github.com/mtalhaYAYLA/42Cursus-Libft.git) | The goal of this project is to create your own C library| [![myayla's 42 Libft Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/2817105)](https://projects.intra.42.fr/42cursus-libft/myayla) |
-[get_next_line(circle 1)](https://github.com/mtalhaYAYLA/42Cursus-Get_Next_Line.git) | The aim of this project is to create a function <br>which read from file descriptor and return a line from fd | [![myayla's 42 get_next_line Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/2854146)](https://projects.intra.42.fr/42cursus-get_next_line/myayla) |
-[ft_printf (circle 1)](https://github.com/mtalhaYAYLA/42Cursus-ft_Printf.git) | The purpose of this project is to make a copy of original printf function| [![myayla's 42 ft_printf Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/2856075)](https://projects.intra.42.fr/42cursus-ft_printf/myayla) |
-[borntoberoot (circle1)](https://github.com/spacerunn/born2beroot.git) | The purpose is to test your network knowledge| [![myayla's 42 Born2beroot Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/2843230)](https://projects.intra.42.fr/born2beroot/myayla) |
-[minitalk (circle 2)](https://github.com/mtalhaYAYLA/42Cursus-miniTalk.git) | The purpose is to test your network knowledge| [![myayla's 42 minitalk Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/2926213)](https://projects.intra.42.fr/minitalk/myayla) |
-[so_long (circle 2)](https://github.com/mtalhaYAYLA/42Cursus-So_Long.git) | Let's make a little and cute 2D game| [![myayla's 42 so_long Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/2948050)](https://projects.intra.42.fr/so_long/myayla) |
-[push_swap (circle 2)](https://github.com/mtalhaYAYLA/42Cursus-Push_Swap.git) | Code the program that sorts the numbers we give it| [![myayla's 42 push_swap Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/3124391)](https://projects.intra.42.fr/42cursus-push_swap/myayla) |
-[exam rank 02](https://projects.intra.42.fr/exam-rank-02/mine) |you need to success this exam for jump to circle 3 from circle 2| [![myayla's exam Score](https://badge42.vercel.app/api/v2/cl77m2j0n00110gmnsgi933ap/project/2706815)](https://projects.intra.42.fr/exam-rank-02/myayla) |
-[Philosophers(circle3)](https://github.com/mtalhaYAYLA/42Cursus-Philosophers.git) |This is the project which you learn about operating system's things like threads, forks, mutexs, etc.| [![myayla's 42 Philosophers Score](https://badge42.vercel.app/api/v2/cllfpyghp011608l5qezgi9mj/project/3128265)](https://projects.intra.42.fr/42cursus-philosophers/myayla)|
-[Minishell(----circle3)](https://github.com/mtalhaYAYLA/42Cursus-miniShell.git) |As you understand from the project's name, this is a project where you learn how to write your own bash. | [![emyilmaz's minishell Score](https://badge42.vercel.app/api/v2/cl77m2j0n00110gmnsgi933ap/project/2815816)](https://projects.intra.42.fr/42cursus-minishell/myayla) |
-[Exam rank 03](https://projects.intra.42.fr/exam-rank-03/mine) |Exam for the circle 3| [![myayla's exam rank 03 Score](https://badge42.vercel.app/api/v2/cl77m2j0n00110gmnsgi933ap/project/2825190)](https://projects.intra.42.fr/exam-rank-03/myayla) |
-
-  <p align="center"><img src="https://github.com/mtalhaYAYLA/mtalhaYAYLA/blob/main/snake.svg"></p>
+  <img src="https://user-images.githubusercontent.com/58959408/232639433-cb0aea21-66f0-4508-a771-85e2089c5a87.gif" width="100%" alt="Pixel art developer at a desk">
 </p>
 
+<p align="right"><b>English</b> · <a href="README_TR.md">Türkçe</a></p>
+
+<h1 align="center">Hi 👋, I'm Muhammed Talha Yayla</h1>
+<h3 align="center">AI & Computer Vision Engineer · Industrial AI</h3>
+
+<p align="center">
+  <a href="https://mtalhayayla.github.io/"><img src="https://img.shields.io/badge/Portfolio-100028?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/muhammed-talha-yayla/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="mailto:talha.muhammed.yayla@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+</p>
+
+I take computer vision from the first camera test to a running production line. I currently build visual inspection and process control systems at **İLGE AI** in Turkey. Before that, I shipped factory systems at **AISOFT**.
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/en/impact-mobile.svg"><img src="assets/en/impact.svg" width="100%" alt="Results: glass test 15 to 1.38 minutes, 97.9% cap and fill defect accuracy, 45,000 bottles per hour design speed, 700+ automated tests"></picture></p>
+
+## 🚀 What I'm building now · İLGE AI
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/en/now-mobile.svg"><img src="assets/en/now.svg" width="100%" alt="GOZLE, fleet management, ILGE-DESK and ILGE-HUB"></picture></p>
+
+## 🧭 How I build
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/en/flow-mobile.svg"><img src="assets/en/flow.svg" width="100%" alt="Capture, AI service, logic service, operator screen"></picture></p>
+
+- **Change without breaking:** I split a ~4,000-line vision app into three services, then used recorded videos to prove that the results stayed identical. That test runs in every build
+- **Made for the factory floor:** systems install without internet, update with one command and roll back in seconds
+- **Repeatable releases:** one Git tag tests, builds and packages the desktop app for Linux, Windows and macOS
+- **Tested:** 700+ automated tests across the remote desktop, fleet management and inspection products
+
+## 🏭 Previously · AISOFT
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="assets/ccr.jpg" alt="Glass fragmentation (CCR)"><br>
+      <b>🔍 Glass fragmentation (CCR)</b><br>
+      Automated ECE R-43 testing: 15 min → <b>1.38 min</b>. Runs at two glass manufacturers
+    </td>
+    <td width="33%" valign="top">
+      <img src="assets/thermal.jpg" alt="Thermal monitoring"><br>
+      <b>🔥 Thermal monitoring</b><br>
+      Early detection of heat anomalies in coal stockyards
+    </td>
+    <td width="33%" valign="top">
+      <img src="assets/2dcheck.jpg" alt="TÜBİTAK 1711 (2dCheck)"><br>
+      <b>📐 TÜBİTAK 1711 (2dCheck)</b><br>
+      Glass measurement aligned to CAD drawings, plus scratch detection
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/bottling.svg" alt="Bottling line inspection"><br>
+      <b>💧 Bottling line inspection</b><br>
+      Cap and fill level checks on NVIDIA Jetson with automatic reject: <b>97.9%</b> accuracy
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/assembly.svg" alt="Assembly line analysis"><br>
+      <b>🦾 Assembly line analysis</b><br>
+      Multi-camera tracking and pose estimation with DeepStream, in a team of two
+    </td>
+  </tr>
+</table>
+
+<sub>Work code is private. The bottling and assembly images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
+
+## 📦 Open source
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/mtalhaYAYLA/Boxify"><img src="assets/boxify.jpg" alt="Boxify"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🦉 <a href="https://github.com/mtalhaYAYLA/Boxify">Boxify</a></h3>
+      Desktop app for the whole object detection workflow: frame extraction, labeling, dataset checks, training, error analysis and export.
+      <br><br>
+      🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
+      Helmet and vest checks with YOLO and PyQt (proof of concept)
+      <br><br>
+      🧩 <a href="https://github.com/mtalhaYAYLA/YoloV8_SemanticSegmentation_Cullet_Training"><b>Cullet Segmentation</b></a><br>
+      YOLOv8 training pipeline for segmenting broken glass
+    </td>
+  </tr>
+</table>
+
+## 🛠️ Tech
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,c,cpp,bash,pytorch,tensorflow,opencv,fastapi,qt,docker,postgres,linux,raspberrypi,git&perline=7" alt="Python, C, C++, Bash, PyTorch, TensorFlow, OpenCV, FastAPI, Qt, Docker, PostgreSQL, Linux, Raspberry Pi, Git">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/YOLO-111F68?style=flat-square&logo=ultralytics&logoColor=white" alt="YOLO">
+  <img src="https://img.shields.io/badge/DeepStream-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="DeepStream">
+  <img src="https://img.shields.io/badge/TensorRT-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="TensorRT">
+  <img src="https://img.shields.io/badge/Jetson-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="Jetson">
+  <img src="https://img.shields.io/badge/PLC%20%C2%B7%20Modbus%20TCP-555555?style=flat-square" alt="PLC and Modbus TCP">
+  <img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32">
+</p>
+
+## 🎓 42 School
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/minishell.jpg" alt="MiniShell">
+    </td>
+    <td width="50%" valign="top">
+      <h3>🐚 MiniShell</h3>
+      A Bash-like shell written in C as a team project: pipes, redirections, heredoc, environment variables, signals and exit codes.<br><br><sub>The screenshot is real output from the program.</sub>
+    </td>
+  </tr>
+</table>
+
+| | Project | Topic | |
+|:-:|:--|:--|:-:|
+| 📚 | [**Libft**](https://github.com/mtalhaYAYLA/42Cursus-Libft) | My own C library | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📄 | [**Get Next Line**](https://github.com/mtalhaYAYLA/42Cursus-Get_Next_Line) | Reading a file descriptor line by line | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🖨️ | [**ft_printf**](https://github.com/mtalhaYAYLA/42Cursus-ft_Printf) | Reimplementation of <code>printf</code> | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📡 | [**minitalk**](https://github.com/mtalhaYAYLA/42Cursus-miniTalk) | Messaging between processes with Unix signals | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🎮 | [**so_long**](https://github.com/mtalhaYAYLA/42Cursus-So_Long) | Small 2D game | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🔀 | [**push_swap**](https://github.com/mtalhaYAYLA/42Cursus-Push_Swap) | Sorting with two stacks and few moves | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🍝 | [**Philosophers**](https://github.com/mtalhaYAYLA/42Cursus-Philosophers) | Threads and mutexes | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🌐 | [**NetPractice**](https://github.com/mtalhaYAYLA/42Cursus-NetPractice) | IP addressing and subnets | ![TCP/IP](https://img.shields.io/badge/TCP%2FIP-555555?style=flat-square&logoColor=white) |
+| 🧱 | [**C++ Modules**](https://github.com/mtalhaYAYLA/42Cursus-CPP_Modules) | Object-oriented programming | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
+| 🐳 | [**Inception**](https://github.com/mtalhaYAYLA/42Cursus-Inception) | Multi-container infrastructure | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) |
+
+## 📬 Contact
+
+I like talking about machine vision, edge deployment and hard factory problems.
+
+<p align="center">
+  <a href="https://mtalhayayla.github.io/"><img src="https://img.shields.io/badge/Portfolio-100028?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/muhammed-talha-yayla/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="mailto:talha.muhammed.yayla@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+</p>

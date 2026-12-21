@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Builds the README graphics. Edit the texts in T, then run: python3 tools/build.py"""
+from html import escape as e
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "assets"
+BG, CARD, LINE, CY, TX, MU, GR, RD = "#100028", "#1b0a3d", "#3a2470", "#00bfe7", "#ffffff", "#b9aed6", "#4ade80", "#fb7185"
+
+T = {
+    "en": {
+        "impact": [("15 → 1.38 min", "glass test time (ECE R-43)"), ("97.9%", "cap and fill defect accuracy"),
+                   ("45,000 / hour", "bottles, designed line speed"), ("700+", "automated tests in 3 products")],
+        "now": [("GOZLE", "gozle", ["Checks every packing step on", "camera against a recipe"]),
+                ("Fleet management", "fleet", ["Monitor, update and control", "many stations from one panel"]),
+                ("ILGE-DESK", "desk", ["Secure remote desktop for", "Linux, Windows and macOS"]),
+                ("ILGE-HUB", "hub", ["Self-hosted Git server that", "works fully offline"])],
+        "flow": [("Capture", ["Industrial cameras", "RTSP, PLC signals"]), ("AI service", ["Detection, tracking", "TensorRT, DeepStream"]),
+                 ("Logic service", ["Process rules", "and recipes"]), ("Operator", ["Live screen", "Reports, reject signal"])],
+        "base": ["Docker Compose", "Regression tests in the build", "Offline install", "One-command rollback"],
+        "ok": "OK", "alt": ["Results", "Projects at ILGE AI", "Architecture"],
+    },
+    "tr": {
+        "impact": [("15 → 1,38 dk", "cam test süresi (ECE R-43)"), ("%97,9", "kapak ve dolum hatası doğruluğu"),
+                   ("45.000 / saat", "şişe, tasarlanan hat hızı"), ("700+", "otomatik test, 3 üründe")],
+        "now": [("GOZLE", "gozle", ["Her paketleme adımını kamerayla", "reçeteye göre kontrol eder"]),
+                ("Filo yönetimi", "fleet", ["Sahadaki istasyonları tek", "panelden izler ve günceller"]),
+                ("ILGE-DESK", "desk", ["Linux, Windows ve macOS için", "güvenli uzak masaüstü"]),
+                ("ILGE-HUB", "hub", ["Tamamen internetsiz çalışan", "şirket içi Git sunucusu"])],
+        "flow": [("Görüntü alma", ["Endüstriyel kamera", "RTSP, PLC sinyali"]), ("AI servisi", ["Tespit, takip", "TensorRT, DeepStream"]),
+                 ("Logic servisi", ["Süreç kuralları", "ve reçeteler"]), ("Operatör", ["Canlı ekran", "Rapor, red sinyali"])],
+        "base": ["Docker Compose", "Build içinde regresyon testi", "İnternetsiz kurulum", "Tek komutla geri alma"],
+        "ok": "OK", "alt": ["Sonuçlar", "İLGE AI projeleri", "Mimari"],
+    },
+}
+
+CSS = """<style>text{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
+.p{animation:p 2.4s ease-in-out infinite}.b{animation:b 5s ease-in-out infinite}.d{stroke-dasharray:5 7;animation:d 1.2s linear infinite}
+.s{animation:s 4s ease-in-out infinite}.m{animation:m 6s linear infinite}
+@keyframes p{50%{opacity:.35}}@keyframes b{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}
+@keyframes d{to{stroke-dashoffset:-24}}@keyframes s{0%,100%{transform:translateY(0)}50%{transform:translateY(62px)}}
+@keyframes m{to{transform:translateX(-90px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>"""
+
+
+def t(x, y, s, size=14, fill=TX, w=400, a="start"):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{w}" text-anchor="{a}">{e(s)}</text>'
+
+
+def r(x, y, w, h, fill=CARD, st=LINE, rx=10, ex=""):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{st}" {ex}/>'
+
+
+def svg(w, h, body, title, bg=True):
+    back = r(.5, .5, w - 1, h - 1, BG, LINE, 14) if bg else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+            f'aria-label="{e(title)}"><title>{e(title)}</title>{CSS}{back}{body}</svg>')
+
+
+def box(x, y, w, h, label, c=CY, cls=""):
+    lw = 8 + len(label) * 6.2
+    return (f'<g class="{cls}"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}" fill-opacity=".08" stroke="{c}" stroke-width="2"/>'
+            f'<rect x="{x-1}" y="{y-14}" width="{lw}" height="14" fill="{c}"/>{t(x+3, y-3.5, label, 10, BG, 700)}</g>')
+
+
+# ---- small illustrations, each drawn on a 170x110 stage
+def art(kind):
+    g = r(0, 0, 170, 110, "#0a001c", LINE, 8)
+    if kind == "gozle":
+        g += f'<path d="M0 92H170" stroke="{LINE}" stroke-width="3"/>'
+        g += f'<path d="M48 48l36-12 36 12v40l-36 8-36-8z" fill="#8a5a2b"/><path d="M48 48l36 10 36-10-36-12z" fill="#b9803f"/><path d="M84 58v38" stroke="#5d3a18" stroke-width="2"/>'
+        g += box(40, 32, 90, 68, "box 0.98") + f'<path class="s" d="M36 34H134" stroke="{GR}" stroke-width="2" opacity=".8"/>'
+        g += f'<circle cx="152" cy="18" r="9" fill="{GR}"/><path d="M148 18l3 3 5-6" stroke="{BG}" stroke-width="2" fill="none"/>'
+    elif kind == "fleet":
+        for i in range(12):
+            x, y = 12 + (i % 4) * 38, 12 + (i // 4) * 31
+            c = CY if i == 6 else GR
+            g += r(x, y, 32, 24, CARD, LINE, 4) + f'<circle class="{"p" if i in (1, 6, 8) else ""}" cx="{x+24}" cy="{y+8}" r="3" fill="{c}"/>'
+            g += f'<path d="M{x+6} {y+16}h{10+(i*5)%12}" stroke="{c}" stroke-width="2"/>'
+    elif kind == "desk":
+        for x in (12, 106):
+            g += r(x, 30, 52, 36, CARD, CY, 4) + f'<path d="M{x+26} 66v8M{x+14} 75h24" stroke="{CY}" stroke-width="2"/>'
+        g += f'<path d="M20 40h22M20 48h30M20 56h16" stroke="{MU}" stroke-width="2"/><path d="M114 40h22M114 48h30M114 56h16" stroke="{MU}" stroke-width="2"/>'
+        g += f'<path class="d" d="M66 48H104" stroke="{GR}" stroke-width="2"/>'
+        g += f'<rect x="78" y="45" width="14" height="11" rx="2" fill="{GR}"/><path d="M81 45v-4a4 4 0 0 1 8 0v4" stroke="{GR}" stroke-width="2" fill="none"/>'
+    else:
+        g += f'<path d="M24 80H146M50 80C62 80 62 50 74 50H112C124 50 124 80 134 80" stroke="{CY}" stroke-width="3" fill="none"/><path d="M80 50C88 50 88 26 98 26H122" stroke="#a78bfa" stroke-width="3" fill="none"/>'
+        for x, y, c in ((24, 80, CY), (50, 80, CY), (76, 50, CY), (110, 50, CY), (134, 80, GR), (122, 26, "#a78bfa")):
+            g += f'<circle class="{"p" if c != CY else ""}" cx="{x}" cy="{y}" r="6" fill="{BG}" stroke="{c}" stroke-width="3"/>'
+    return g
+
+
+def impact(L, mobile):
+    n, w, cw = (2, 440, 200) if mobile else (4, 880, 205)
+    b = ""
+    for i, (big, small) in enumerate(L["impact"]):
+        x, y = 15 + (i % n) * (cw + 10), 15 + (i // n) * 100
+        b += r(x, y, cw, 90) + f'<path d="M{x+16} {y+1}h34" stroke="{CY}" stroke-width="3"/>'
+        b += t(x + cw / 2, y + 45, big, 25, CY, 700, "middle") + t(x + cw / 2, y + 70, small, 13, MU, 400, "middle")
+    return svg(w, 220 if mobile else 120, b, L["alt"][0] + ": " + "; ".join(f"{a} {c}" for a, c in L["impact"]))
+
+
+def now(L, mobile):
+    n, w = (1, 440) if mobile else (2, 880)
+    b = ""
+    for i, (name, kind, lines) in enumerate(L["now"]):
+        x, y, cw = 15 + (i % n) * 430, 15 + (i // n) * 145, 410 if mobile else 420
+        b += r(x, y, cw, 135) + f'<g transform="translate({x+12} {y+12})">{art(kind)}</g>'
+        b += t(x + 197, y + 42, name, 19, TX, 700) + f'<path d="M{x+197} {y+53}h28" stroke="{CY}" stroke-width="3"/>'
+        b += "".join(t(x + 197, y + 80 + k * 21, s, 14, MU) for k, s in enumerate(lines))
+    return svg(w, 600 if mobile else 310, b, L["alt"][1] + ": " + "; ".join(f"{a}, {' '.join(c)}" for a, _, c in L["now"]))
+
+
+def flow(L, mobile):
+    b = ""
+    if mobile:
+        for i, (h, ls) in enumerate(L["flow"]):
+            y = 15 + i * 98
+            b += r(15, y, 410, 72) + f'<circle cx="51" cy="{y+36}" r="18" fill="{BG}" stroke="{CY}" stroke-width="2"/>' + t(51, y + 42, str(i + 1), 17, CY, 700, "middle")
+            b += t(86, y + 31, h, 18, TX, 700) + t(86, y + 54, " · ".join(ls), 13.5, MU)
+            if i < 3:
+                b += f'<path class="d" d="M220 {y+73}v24" stroke="{GR}" stroke-width="3"/>'
+        for i, s in enumerate(L["base"]):
+            b += r(15 + (i % 2) * 208, 407 + (i // 2) * 42, 202, 34, BG, CY, 17) + t(116 + (i % 2) * 208, 429 + (i // 2) * 42, s, 12.5, TX, 600, "middle")
+        return svg(440, 498, b, L["alt"][2])
+    for i, (h, ls) in enumerate(L["flow"]):
+        x = 15 + i * 220
+        b += r(x, 15, 190, 118) + f'<circle cx="{x+26}" cy="42" r="14" fill="{BG}" stroke="{CY}" stroke-width="2"/>' + t(x + 26, 47, str(i + 1), 14, CY, 700, "middle")
+        b += t(x + 48, 48, h, 17, TX, 700) + "".join(t(x + 16, 84 + k * 22, s, 14, MU) for k, s in enumerate(ls))
+        if i < 3:
+            b += f'<path class="d" d="M{x+191} 74h28" stroke="{GR}" stroke-width="3"/>'
+    for i, s in enumerate(L["base"]):
+        b += r(15 + i * 215, 150, 205, 36, BG, CY, 18) + t(117.5 + i * 215, 173, s, 13, TX, 600, "middle")
+    return svg(880, 201, b, L["alt"][2] + ": " + " → ".join(h for h, _ in L["flow"]) + ". " + ", ".join(L["base"]))
+
+
+def bottles():
+    b = '<defs><clipPath id="c"><rect width="800" height="450"/></clipPath></defs><g clip-path="url(#c)">' + r(0, 0, 800, 450, "#0a001c", "none", 0)
+    b += f'<rect y="356" width="800" height="26" fill="{CARD}"/><path d="M0 356H800M0 382H800" stroke="{LINE}" stroke-width="3"/><g transform="translate(0 0)">'
+    for i in range(6):
+        x, bad = 70 + i * 130, i == 3
+        lv = 210 if bad else 165
+        b += f'<path d="M{x+18} 90h24v28c0 14 18 18 18 40v186a12 12 0 0 1-12 12H{x+12}a12 12 0 0 1-12-12V158c0-22 18-26 18-40z" fill="#9bdcf0" fill-opacity=".16" stroke="#9bdcf0" stroke-width="3"/>'
+        b += f'<path d="M{x+2} {lv}h56v{333-lv}a10 10 0 0 1-10 10H{x+12}a10 10 0 0 1-10-10z" fill="{CY}" fill-opacity=".45"/>'
+        b += f'<rect x="{x+15}" y="74" width="30" height="18" rx="3" fill="{CY}"/>'
+        b += f'<rect class="{"p" if bad else ""}" x="{x-14}" y="58" width="88" height="306" fill="none" stroke="{RD if bad else GR}" stroke-width="4"/>'
+        b += f'<rect x="{x-16}" y="34" width="{66 if bad else 46}" height="25" fill="{RD if bad else GR}"/>' + t(x - 9, 53, "LOW" if bad else "OK", 18, BG, 700)
+    return svg(800, 450, b + "</g></g>", "Illustration: fill level inspection on a bottling line", False)
+
+
+BONES = "h-n n-s1 n-s2 s1-e1 e1-w1 s2-e2 e2-w2 s1-p1 s2-p2 p1-p2 p1-k1 k1-a1 p2-k2 k2-a2"
+
+
+def pose():
+    b = r(0, 0, 800, 450, "#0a001c", "none", 0) + "".join(f'<path d="M{x} 0L{400+(x-400)*2} 450" stroke="{CARD}" stroke-width="2"/>' for x in range(0, 801, 100))
+    b += f'<path d="M0 384H800" stroke="{LINE}" stroke-width="3"/><rect x="330" y="250" width="180" height="134" rx="6" fill="{CARD}" stroke="{LINE}" stroke-width="3"/><path d="M350 250v-34h140v34" fill="none" stroke="{MU}" stroke-width="8"/>'
+    def person(x, f, c, lab):
+        P = dict(h=(0, 95), n=(0, 130), s1=(-32, 142), s2=(32, 142), e1=(-20 if f > 0 else -78, 200), w1=(60 if f > 0 else -112, 218), e2=(72 if f > 0 else 18, 190), w2=(112 if f > 0 else -62, 220), p1=(-20, 245), p2=(20, 245), k1=(-26, 312), k2=(28, 312), a1=(-30, 380), a2=(32, 380))
+        g = "".join(f'<path d="M{x+P[a][0]} {P[a][1]}L{x+P[d][0]} {P[d][1]}" stroke="{c}" stroke-width="6" stroke-linecap="round"/>' for a, d in (q.split("-") for q in BONES.split()))
+        g += "".join(f'<circle cx="{x+a}" cy="{d}" r="{17 if k == "h" else 7}" fill="{BG if k == "h" else TX}" stroke="{c}" stroke-width="4"/>' for k, (a, d) in P.items())
+        return g + f'<rect x="{x-125}" y="60" width="250" height="334" fill="none" stroke="{c}" stroke-width="3" stroke-dasharray="12 8"/><rect x="{x-126}" y="34" width="{len(lab)*10+16}" height="26" fill="{c}"/>' + t(x - 118, 53, lab, 17, BG, 700)
+    b += person(215, 1, CY, "ID 1 · assembly") + person(620, -1, "#a78bfa", "ID 2 · fastening")
+    return svg(800, 450, b, "Illustration: pose estimation and worker activity on an assembly line", False)
+
+
+for lang, L in T.items():
+    for name, fn in (("impact", impact), ("now", now), ("flow", flow)):
+        for mobile in (False, True):
+            (OUT / lang / f"{name}{'-mobile' if mobile else ''}.svg").write_text(fn(L, mobile), encoding="utf-8")
+(OUT / "bottling.svg").write_text(bottles(), encoding="utf-8")
+(OUT / "assembly.svg").write_text(pose(), encoding="utf-8")

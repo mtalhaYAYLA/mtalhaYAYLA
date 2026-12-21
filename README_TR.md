@@ -1,0 +1,140 @@
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/58959408/232639433-cb0aea21-66f0-4508-a771-85e2089c5a87.gif" width="100%" alt="Pixel art developer at a desk">
+</p>
+
+<p align="right"><a href="README.md">English</a> · <b>Türkçe</b></p>
+
+<h1 align="center">Merhaba 👋, ben Muhammed Talha Yayla</h1>
+<h3 align="center">Yapay Zeka ve Bilgisayarlı Görü Mühendisi · Endüstriyel AI</h3>
+
+<p align="center">
+  <a href="https://mtalhayayla.github.io/"><img src="https://img.shields.io/badge/Portfolio-100028?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/muhammed-talha-yayla/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="mailto:talha.muhammed.yayla@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+</p>
+
+Bilgisayarlı görü sistemlerini ilk kamera denemesinden çalışan üretim hattına kadar götürüyorum. Şu an **İLGE AI**'de görsel denetim ve süreç kontrol sistemleri geliştiriyorum. Öncesinde **AISOFT**'ta fabrikalarda çalışan sistemler devreye aldım.
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/tr/impact-mobile.svg"><img src="assets/tr/impact.svg" width="100%" alt="Sonuçlar: cam testi 15 dakikadan 1,38 dakikaya, kapak ve dolum hatasında %97,9 doğruluk, saatte 45.000 şişe tasarım hızı, 700+ otomatik test"></picture></p>
+
+## 🚀 Şu an geliştirdiklerim · İLGE AI
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/tr/now-mobile.svg"><img src="assets/tr/now.svg" width="100%" alt="GOZLE, filo yönetimi, ILGE-DESK ve ILGE-HUB"></picture></p>
+
+## 🧭 Nasıl çalışıyorum
+
+<p><picture><source media="(max-width: 767px)" srcset="assets/tr/flow-mobile.svg"><img src="assets/tr/flow.svg" width="100%" alt="Görüntü alma, AI servisi, logic servisi, operatör ekranı"></picture></p>
+
+- **Bozmadan değiştiririm:** Yaklaşık 4.000 satırlık tek parça bir görü uygulamasını üç servise böldüm, sonuçların aynı kaldığını kayıtlı videolarla kanıtladım. Bu test her build'de çalışıyor
+- **Fabrika sahasına göre kurarım:** Sistemler internetsiz kurulur, tek komutla güncellenir, saniyeler içinde önceki sürüme döner
+- **Tekrarlanabilir sürüm çıkarırım:** Tek bir Git etiketi, masaüstü uygulamasını Linux, Windows ve macOS için test edip paketler
+- **Test yazarım:** Uzak masaüstü, filo yönetimi ve denetim ürünlerinde toplam 700+ otomatik test
+
+## 🏭 Önceki işim · AISOFT
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="assets/ccr.jpg" alt="Cam kırılma analizi (CCR)"><br>
+      <b>🔍 Cam kırılma analizi (CCR)</b><br>
+      Otomatik ECE R-43 testi: 15 dk → <b>1,38 dk</b>. İki cam üreticisinde çalışıyor
+    </td>
+    <td width="33%" valign="top">
+      <img src="assets/thermal.jpg" alt="Termal izleme"><br>
+      <b>🔥 Termal izleme</b><br>
+      Kömür sahalarında ısı anomalilerinin erken tespiti
+    </td>
+    <td width="33%" valign="top">
+      <img src="assets/2dcheck.jpg" alt="TÜBİTAK 1711 (2dCheck)"><br>
+      <b>📐 TÜBİTAK 1711 (2dCheck)</b><br>
+      CAD çizimine hizalı cam ölçümü ve çizik tespiti
+    </td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/bottling.svg" alt="Su dolum hattı denetimi"><br>
+      <b>💧 Su dolum hattı denetimi</b><br>
+      NVIDIA Jetson üzerinde kapak ve seviye kontrolü, otomatik red: <b>%97,9</b> doğruluk
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/assembly.svg" alt="Montaj hattı analizi"><br>
+      <b>🦾 Montaj hattı analizi</b><br>
+      DeepStream ile çok kameralı takip ve poz tahmini, 2 kişilik ekip
+    </td>
+  </tr>
+</table>
+
+<sub>İş kodlarım gizli. Dolum ve montaj görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
+
+## 📦 Açık kaynak
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/mtalhaYAYLA/Boxify"><img src="assets/boxify.jpg" alt="Boxify"></a>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🦉 <a href="https://github.com/mtalhaYAYLA/Boxify">Boxify</a></h3>
+      Nesne tespitinin bütün adımları için masaüstü uygulaması: kare çıkarma, etiketleme, veri denetimi, eğitim, hata analizi ve dışa aktarma.
+      <br><br>
+      🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
+      YOLO ve PyQt ile baret ve yelek kontrolü (ilk örnek)
+      <br><br>
+      🧩 <a href="https://github.com/mtalhaYAYLA/YoloV8_SemanticSegmentation_Cullet_Training"><b>Cullet Segmentation</b></a><br>
+      Kırık cam segmentasyonu için YOLOv8 eğitim hattı
+    </td>
+  </tr>
+</table>
+
+## 🛠️ Teknolojiler
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,c,cpp,bash,pytorch,tensorflow,opencv,fastapi,qt,docker,postgres,linux,raspberrypi,git&perline=7" alt="Python, C, C++, Bash, PyTorch, TensorFlow, OpenCV, FastAPI, Qt, Docker, PostgreSQL, Linux, Raspberry Pi, Git">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/YOLO-111F68?style=flat-square&logo=ultralytics&logoColor=white" alt="YOLO">
+  <img src="https://img.shields.io/badge/DeepStream-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="DeepStream">
+  <img src="https://img.shields.io/badge/TensorRT-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="TensorRT">
+  <img src="https://img.shields.io/badge/Jetson-76B900?style=flat-square&logo=nvidia&logoColor=white" alt="Jetson">
+  <img src="https://img.shields.io/badge/PLC%20%C2%B7%20Modbus%20TCP-555555?style=flat-square" alt="PLC and Modbus TCP">
+  <img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32">
+</p>
+
+## 🎓 42 School
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/minishell.jpg" alt="MiniShell">
+    </td>
+    <td width="50%" valign="top">
+      <h3>🐚 MiniShell</h3>
+      C ile ekip olarak yazdığımız Bash benzeri kabuk: pipe, yönlendirme, heredoc, ortam değişkenleri, sinyaller ve çıkış kodları.<br><br><sub>Ekran görüntüsü programın gerçek çıktısıdır.</sub>
+    </td>
+  </tr>
+</table>
+
+| | Proje | Konu | |
+|:-:|:--|:--|:-:|
+| 📚 | [**Libft**](https://github.com/mtalhaYAYLA/42Cursus-Libft) | Kendi C kütüphanem | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📄 | [**Get Next Line**](https://github.com/mtalhaYAYLA/42Cursus-Get_Next_Line) | Dosyayı satır satır okuma | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🖨️ | [**ft_printf**](https://github.com/mtalhaYAYLA/42Cursus-ft_Printf) | <code>printf</code> fonksiyonunun yeniden yazımı | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 📡 | [**minitalk**](https://github.com/mtalhaYAYLA/42Cursus-miniTalk) | Unix sinyalleriyle süreçler arası mesajlaşma | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🎮 | [**so_long**](https://github.com/mtalhaYAYLA/42Cursus-So_Long) | Küçük bir 2D oyun | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🔀 | [**push_swap**](https://github.com/mtalhaYAYLA/42Cursus-Push_Swap) | İki yığınla, az hamlede sıralama | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🍝 | [**Philosophers**](https://github.com/mtalhaYAYLA/42Cursus-Philosophers) | Thread ve mutex kullanımı | ![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white) |
+| 🌐 | [**NetPractice**](https://github.com/mtalhaYAYLA/42Cursus-NetPractice) | IP adresleme ve alt ağlar | ![TCP/IP](https://img.shields.io/badge/TCP%2FIP-555555?style=flat-square&logoColor=white) |
+| 🧱 | [**C++ Modules**](https://github.com/mtalhaYAYLA/42Cursus-CPP_Modules) | Nesne yönelimli programlama | ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) |
+| 🐳 | [**Inception**](https://github.com/mtalhaYAYLA/42Cursus-Inception) | Çok konteynerli altyapı | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) |
+
+## 📬 İletişim
+
+Makine görüsü, uç cihazda çalıştırma ve zor fabrika problemleri üzerine konuşmayı severim.
+
+<p align="center">
+  <a href="https://mtalhayayla.github.io/"><img src="https://img.shields.io/badge/Portfolio-100028?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/muhammed-talha-yayla/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="mailto:talha.muhammed.yayla@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+</p>
