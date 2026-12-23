@@ -108,6 +108,30 @@ The two large projects where I used DeepStream and GStreamer the most, built wit
 
 <sub>Work code is private. The bottling, assembly, monitoring, tracking and timeline images are illustrations. More on my <a href="https://mtalhayayla.github.io/">portfolio</a>.</sub>
 
+## ✍️ Articles
+
+Notes on computer vision systems, each with an experiment or a measurement behind it. Every article is in English and Turkish.
+
+- [Machine vision lighting: fixing glare on transparent packaging with light, not software](https://mtalhayayla.github.io/articles/transparent-packaging-glare.html)
+- [Camera calibration and the RMS trap: why a low error does not mean accurate measurement](https://mtalhayayla.github.io/articles/camera-calibration-rms.html)
+- [GPU capacity planning: how many live cameras can one card carry?](https://mtalhayayla.github.io/articles/gpu-capacity-latency.html)
+- [RTSP camera dropouts in DeepStream: reconnection and the right timeout](https://mtalhayayla.github.io/articles/deepstream-rtsp-reconnect.html)
+- [Data leakage in video datasets: why random frame splits inflate accuracy](https://mtalhayayla.github.io/articles/video-data-leakage.html)
+- [False alarms in video analytics: from frame detections to reliable events](https://mtalhayayla.github.io/articles/detection-to-event.html)
+- [Why do YOLO boxes land in the wrong place? Letterbox and coordinate transforms](https://mtalhayayla.github.io/articles/letterbox-coordinates.html)
+- [Sub-pixel edge detection: why is Canny not enough for measurement?](https://mtalhayayla.github.io/articles/subpixel-edge-measurement.html)
+
+**[All 21 articles →](https://mtalhayayla.github.io/articles.html)**
+
+**Step-by-step guides**
+
+- [**SchoolStream**: DeepStream from zero, a five-lesson series](https://mtalhayayla.github.io/guides/schoolstream-1-camera-to-event.html)
+- [IP and subnet maths for a camera network](https://mtalhayayla.github.io/guides/camera-network-subnet.html)
+- [Getting started with GStreamer: how pipelines think, in eight commands](https://mtalhayayla.github.io/guides/gstreamer-first-steps.html)
+- [Checking a YOLO dataset before training: seven mistakes, one script](https://mtalhayayla.github.io/guides/check-yolo-dataset.html)
+
+[All 15 guides →](https://mtalhayayla.github.io/guides.html)
+
 ## 📦 Open source
 
 <table>
@@ -129,9 +153,6 @@ The two large projects where I used DeepStream and GStreamer the most, built wit
       </ul>
       🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
       Helmet and vest checks with YOLO and PyQt (proof of concept)
-      <br><br>
-      🧩 <a href="https://github.com/mtalhaYAYLA/YoloV8_SemanticSegmentation_Cullet_Training"><b>Cullet Segmentation</b></a><br>
-      YOLOv8 training pipeline for segmenting broken glass
     </td>
   </tr>
 </table>

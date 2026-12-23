@@ -108,6 +108,30 @@ DeepStream ve GStreamer'ı en yoğun kullandığım, AISOFT ekibiyle geliştirdi
 
 <sub>İş kodlarım gizli. Dolum, montaj, izleme, nesne takibi ve zaman çizelgesi görselleri çizimdir. Daha fazlası <a href="https://mtalhayayla.github.io/">portfolyomda</a>.</sub>
 
+## ✍️ Yazılar
+
+Görüntü işleme sistemleri üzerine notlar. Her yazının arkasında bir deney ya da ölçüm var; hepsi Türkçe ve İngilizce.
+
+- [Makine görüsünde aydınlatma: Şeffaf ambalajdaki yansımayı ışıkla çözmek](https://mtalhayayla.github.io/articles/transparent-packaging-glare.html)
+- [Kamera kalibrasyonunda RMS yanılgısı: Düşük hata neden doğru ölçüm demek değil?](https://mtalhayayla.github.io/articles/camera-calibration-rms.html)
+- [GPU kapasite hesabı: Bir ekran kartı kaç canlı kamera taşır?](https://mtalhayayla.github.io/articles/gpu-capacity-latency.html)
+- [DeepStream'de RTSP kamera kopması: Yeniden bağlanma ve doğru zaman aşımı](https://mtalhayayla.github.io/articles/deepstream-rtsp-reconnect.html)
+- [Video veri setinde sızıntı: Kareleri rastgele bölmek doğruluğu neden şişirir?](https://mtalhayayla.github.io/articles/video-data-leakage.html)
+- [Video analitiğinde yanlış alarm: Kare tespitinden güvenilir olaya](https://mtalhayayla.github.io/articles/detection-to-event.html)
+- [YOLO kutusu neden kayık çıkar? Letterbox ve koordinat dönüşümü](https://mtalhayayla.github.io/articles/letterbox-coordinates.html)
+- [Alt piksel kenar tespiti: Ölçümde Canny neden yetmez?](https://mtalhayayla.github.io/articles/subpixel-edge-measurement.html)
+
+**[21 yazının tamamı →](https://mtalhayayla.github.io/articles.html)**
+
+**Adım adım rehberler**
+
+- [**SchoolStream**: Sıfırdan DeepStream, beş derslik seri](https://mtalhayayla.github.io/guides/schoolstream-1-camera-to-event.html)
+- [Kamera ağı kurarken IP ve alt ağ hesabı](https://mtalhayayla.github.io/guides/camera-network-subnet.html)
+- [GStreamer'a giriş: Sekiz komutla boru hattı mantığı](https://mtalhayayla.github.io/guides/gstreamer-first-steps.html)
+- [YOLO veri setini eğitimden önce kontrol etmek: Yedi hata, bir betik](https://mtalhayayla.github.io/guides/check-yolo-dataset.html)
+
+[15 rehberin tamamı →](https://mtalhayayla.github.io/guides.html)
+
 ## 📦 Açık kaynak
 
 <table>
@@ -129,9 +153,6 @@ DeepStream ve GStreamer'ı en yoğun kullandığım, AISOFT ekibiyle geliştirdi
       </ul>
       🦺 <a href="https://github.com/mtalhaYAYLA/Industrial-Safety-Vision"><b>Industrial-Safety-Vision</b></a><br>
       YOLO ve PyQt ile baret ve yelek kontrolü (ilk örnek)
-      <br><br>
-      🧩 <a href="https://github.com/mtalhaYAYLA/YoloV8_SemanticSegmentation_Cullet_Training"><b>Cullet Segmentation</b></a><br>
-      Kırık cam segmentasyonu için YOLOv8 eğitim hattı
     </td>
   </tr>
 </table>
