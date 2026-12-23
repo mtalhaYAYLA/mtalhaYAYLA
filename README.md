@@ -121,7 +121,7 @@ Notes on computer vision systems, each with an experiment or a measurement behin
 - [Why do YOLO boxes land in the wrong place? Letterbox and coordinate transforms](https://mtalhayayla.github.io/articles/letterbox-coordinates.html)
 - [Sub-pixel edge detection: why is Canny not enough for measurement?](https://mtalhayayla.github.io/articles/subpixel-edge-measurement.html)
 
-**[All 21 articles →](https://mtalhayayla.github.io/articles.html)**
+**[All 22 articles →](https://mtalhayayla.github.io/articles.html)**
 
 **Step-by-step guides**
 

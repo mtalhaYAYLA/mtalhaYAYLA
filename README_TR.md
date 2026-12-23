@@ -121,7 +121,7 @@ Görüntü işleme sistemleri üzerine notlar. Her yazının arkasında bir dene
 - [YOLO kutusu neden kayık çıkar? Letterbox ve koordinat dönüşümü](https://mtalhayayla.github.io/articles/letterbox-coordinates.html)
 - [Alt piksel kenar tespiti: Ölçümde Canny neden yetmez?](https://mtalhayayla.github.io/articles/subpixel-edge-measurement.html)
 
-**[21 yazının tamamı →](https://mtalhayayla.github.io/articles.html)**
+**[22 yazının tamamı →](https://mtalhayayla.github.io/articles.html)**
 
 **Adım adım rehberler**
 
