@@ -125,7 +125,7 @@ Notes on computer vision systems, each with an experiment or a measurement behin
 
 **Step-by-step guides**
 
-- [**SchoolStream**: DeepStream from zero, a five-lesson series](https://mtalhayayla.github.io/guides/schoolstream-1-camera-to-event.html)
+- [**SchoolStream**: DeepStream from zero, an eight-lesson series](https://mtalhayayla.github.io/guides/schoolstream-1-camera-to-event.html)
 - [IP and subnet maths for a camera network](https://mtalhayayla.github.io/guides/camera-network-subnet.html)
 - [Getting started with GStreamer: how pipelines think, in eight commands](https://mtalhayayla.github.io/guides/gstreamer-first-steps.html)
 - [Checking a YOLO dataset before training: seven mistakes, one script](https://mtalhayayla.github.io/guides/check-yolo-dataset.html)

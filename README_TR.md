@@ -125,7 +125,7 @@ Görüntü işleme sistemleri üzerine notlar. Her yazının arkasında bir dene
 
 **Adım adım rehberler**
 
-- [**SchoolStream**: Sıfırdan DeepStream, beş derslik seri](https://mtalhayayla.github.io/guides/schoolstream-1-camera-to-event.html)
+- [**SchoolStream**: Sıfırdan DeepStream, sekiz derslik seri](https://mtalhayayla.github.io/guides/schoolstream-1-camera-to-event.html)
 - [Kamera ağı kurarken IP ve alt ağ hesabı](https://mtalhayayla.github.io/guides/camera-network-subnet.html)
 - [GStreamer'a giriş: Sekiz komutla boru hattı mantığı](https://mtalhayayla.github.io/guides/gstreamer-first-steps.html)
 - [YOLO veri setini eğitimden önce kontrol etmek: Yedi hata, bir betik](https://mtalhayayla.github.io/guides/check-yolo-dataset.html)
